@@ -23,7 +23,7 @@ button{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
 <div class="txt" id="txt"></div>
 <a class="btn" id="go" href="#">Ouvrir dans Messages</a>
 <button id="copie" type="button">Copier le texte</button>
-<p class="aide">Relis le message dans Messages avant d'appuyer sur Envoyer. Les données restent dans ton téléphone (elles ne sont pas envoyées au site).</p>
+<p class="aide">Envoie d'abord le texte, reviens ici, puis envoie le lien : seul, il s'affiche avec l'image du site. Relis le message dans Messages avant d'appuyer sur Envoyer. Les données restent dans ton téléphone (elles ne sont pas envoyées au site).</p>
 <script>
 // données après le # : numéro|texte (le # n'est jamais transmis au serveur)
 const h=location.hash.slice(1);
@@ -35,7 +35,13 @@ const txt=i<0?'Lien incomplet : reviens au Cockpit.':decodeURIComponent(h.slice(
 if(i<0)document.getElementById('go').style.display='none';
 document.getElementById('num').textContent=num.replace(/(\d{2})(?=\d)/g,'$1 ');
 document.getElementById('txt').textContent=txt;
-document.getElementById('go').href='sms:'+num+'?body='+encodeURIComponent(txt);
+// lien de démo seul dans un 2e SMS : c'est ce qui affiche l'aperçu (image du site)
+const lien=(txt.match(/https:\/\/demo\.artisansentete\.fr\/\S*/)||[''])[0];
+const txt1=lien?txt.replace(' : '+lien,' (lien de la démo dans le message suivant)').replace(lien,'(lien dans le message suivant)'):txt;
+document.getElementById('txt').textContent=txt1+(lien?'\n\n— 2e message —\n'+lien:'');
+document.getElementById('go').href='sms:'+num+'?body='+encodeURIComponent(txt1);
+document.getElementById('go').textContent=lien?'1. Envoyer le texte':'Ouvrir dans Messages';
+if(lien){const b=document.createElement('a');b.className='btn';b.style.background='#fff';b.textContent='2. Envoyer le lien (aperçu)';b.href='sms:'+num+'?body='+encodeURIComponent(lien);document.getElementById('go').after(b);}
 document.getElementById('copie').onclick=async()=>{try{await navigator.clipboard.writeText(txt);document.getElementById('copie').textContent='Texte copié'}catch(e){document.getElementById('copie').textContent='Copie impossible : sélectionne le texte'}};
 </script>
 </body>
