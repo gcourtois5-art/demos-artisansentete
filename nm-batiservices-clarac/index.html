@@ -10,7 +10,7 @@
 <meta property="og:title" content="Démo de site pour NM Batiservices">
 <meta property="og:description" content="Exemple de site préparé gratuitement par Artisans en tête, à valider avec vous.">
 <meta property="og:url" content="https://demo.artisansentete.fr/nm-batiservices-clarac/">
-<meta property="og:image" content="https://demo.artisansentete.fr/nm-batiservices-clarac/apercu.jpg">
+<meta property="og:image" content="https://images.pexels.com/photos/11806490/pexels-photo-11806490.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -91,7 +91,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .btn.appel{position:fixed;right:18px;bottom:18px;left:auto;z-index:30;display:none}
 .wa{position:fixed;left:18px;bottom:18px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25);animation:pulse 2.4s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
-.logo img{width:42px;height:42px;border-radius:12px;object-fit:cover;background:#fff}
+.logo img{height:42px;width:auto;max-width:170px;border-radius:10px;object-fit:contain;background:#fff;padding:3px}
 .dispo{display:flex;width:fit-content;align-items:center;gap:.5rem;font-size:.85rem;margin-bottom:1rem;opacity:.95}.dispo i{width:9px;height:9px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.25)}
 .visuel.photo{padding:0;overflow:hidden;aspect-ratio:4/5}.visuel.photo img{width:100%;height:100%;object-fit:cover}
 .note-hero{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.6rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:.5rem 1rem;border-radius:14px;font-size:.9rem}.note-hero b{color:#fbbc04;font-size:1.05rem}
@@ -182,7 +182,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 /* fiche : carte d'identité fixe à gauche, contenu à droite */
 .fiche-grille{display:grid;grid-template-columns:300px minmax(0,1fr);gap:2.5rem;width:min(1240px,94vw);margin:2rem auto}
 .carte-id{position:sticky;top:90px;align-self:start;background:linear-gradient(160deg,var(--fond),var(--fond2));color:#fff;border-radius:24px;padding:2rem 1.6rem;display:grid;gap:.8rem;text-align:center;justify-items:center}
-.id-logo img,.id-logo span{width:96px;height:96px;border-radius:24px;display:grid;place-items:center;background:var(--accent);color:var(--sur);font-size:2rem;font-weight:800;object-fit:cover}
+.id-logo img{width:auto!important;max-width:220px;height:80px!important;object-fit:contain!important;background:#fff;padding:6px}.id-logo img,.id-logo span{width:96px;height:96px;border-radius:24px;display:grid;place-items:center;background:var(--accent);color:var(--sur);font-size:2rem;font-weight:800;object-fit:cover}
 .id-nom{font-size:1.35rem;line-height:1.2}.id-metier{opacity:.8;font-size:.95rem}
 .id-ctas{display:grid;gap:.6rem;width:100%}.id-ctas .btn{justify-content:center}
 .id-liste{list-style:none;font-size:.9rem;opacity:.85}.id-liste li::before{content:"✓ ";color:var(--accent)}
@@ -265,23 +265,36 @@ form .btn{justify-content:center;font:inherit;font-weight:700}
 .miroir .deux{grid-template-columns:1.2fr .8fr}.miroir .deux>:first-child{order:2}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.illu .trait{stroke-dashoffset:0}.illu .badge-ico{opacity:1}}
 </style>
-<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+<noscript><style>.reveal{opacity:1;transform:none}
+/* v7 (29/11) : photos d'illustration réelles */
+.visuel.illu-photo{position:relative}.mention-photo{position:absolute;left:8px;right:8px;bottom:8px;font-size:.66rem;color:#fff;background:rgba(0,0,0,.45);padding:.2rem .5rem;border-radius:6px;text-align:center}
+.hero-i[style*="pexels"]{background-size:cover!important;background-repeat:no-repeat;min-height:78vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 0 7rem}
+.hero-i[style*="pexels"] h1 em{color:#fff;background:var(--accent);padding:0 .25em;border-radius:6px}
+.hero-i[style*="pexels"] h1,.hero-i[style*="pexels"] .sous{text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.puces-ligne{position:relative;z-index:1;list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;max-width:1100px;margin:1.8rem auto 0;padding:0 1rem}
+.puces-ligne li{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(4px);padding:.45rem .95rem;border-radius:999px;font-weight:600;font-size:.95rem;color:#fff}
+.mention-hero{position:absolute;right:14px;bottom:12px;font-size:.72rem;opacity:.8;z-index:1;color:#fff}
+.bande-illu{padding-top:0}.galerie.illu{grid-template-columns:repeat(3,1fr)}
+.galerie figcaption.leg{left:0;right:0;bottom:0;padding:1.4rem .8rem .55rem;font-size:.85rem;font-weight:600;opacity:1;text-shadow:none;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.note-illu{margin-top:.6rem;font-size:.78rem;color:var(--gris)}
+@media (max-width:760px){.galerie.illu{grid-template-columns:1fr}.hero-i[style*="pexels"]{min-height:auto;padding:6rem 0 5.5rem}.mention-hero{left:14px;text-align:center}}
+</style></noscript>
 </head>
 <body class="m-impact miroir">
 <div class="progression" id="prog"></div>
-<div class="bandeau">Démo réalisée par <b>Artisans en tête</b> pour NM Batiservices · démo personnalisée · image d'accueil : illustration · textes : contenu d'exemple à valider ensemble</div>
+<div class="bandeau">Démo réalisée par <b>Artisans en tête</b> pour NM Batiservices · démo personnalisée · photos d'illustration · textes : contenu d'exemple à valider ensemble</div>
 <header id="haut"><div class="wrap nav">
   <a class="logo" href="#"><span>NB</span>NM Batiservices</a>
-  <nav class="liens"><a href="#services">Prestations</a><a href="#zone">Zone</a><a href="#faq">FAQ</a><a class="btn" href="#contact">Devis gratuit</a></nav>
+  <nav class="liens"><a href="#services">Prestations</a><a href="#zone">Zone</a><a href="#faq">FAQ</a><a class="btn" href="tel:+33616860460">Appeler</a></nav>
 </div></header>
 
-<section class="hero-i" ><div class="wrap">
+<section class="hero-i" style="background-image:linear-gradient(180deg,rgba(6,30,36,.62),rgba(6,30,36,.48)),url(https://images.pexels.com/photos/11806490/pexels-photo-11806490.jpeg?auto=compress&cs=tinysrgb&w=1920);background-position:center"><div class="wrap">
   <span class="etiquette">Carreleur · Clarac</span>
   <h1>Vos travaux entre de bonnes mains : <em>carreleur</em> à Clarac</h1>
   <p class="sous">Travail soigné, conseils honnêtes et devis gratuit. Un artisan local qui s&#x27;occupe de votre projet de A à Z, partout dans le Comminges.</p>
-  <div class="ctas"><a class="btn" href="#contact">Demander un devis gratuit</a><a class="btn ghost" href="#services">Voir les prestations</a></div>
+  <div class="ctas"><a class="btn" href="tel:+33616860460">Appeler le 0616860460</a><a class="btn ghost" href="#contact">Devis gratuit</a></div>
   
-</div><div class="scene-i"><div class="visuel illu style-trait"><svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="205" r="175" class="c halo"/><rect x="70" y="70" width="60" height="60" rx="6" class="f pop" style="--d:0.00s"/><rect x="136" y="70" width="60" height="60" rx="6" class="a pop" style="--d:0.12s"/><rect x="202" y="70" width="60" height="60" rx="6" class="f pop" style="--d:0.24s"/><rect x="268" y="70" width="60" height="60" rx="6" class="a pop" style="--d:0.36s"/><rect x="70" y="136" width="60" height="60" rx="6" class="a pop" style="--d:0.48s"/><rect x="136" y="136" width="60" height="60" rx="6" class="f pop" style="--d:0.60s"/><rect x="202" y="136" width="60" height="60" rx="6" class="a pop" style="--d:0.72s"/><rect x="268" y="136" width="60" height="60" rx="6" class="f pop" style="--d:0.84s"/><rect x="70" y="202" width="60" height="60" rx="6" class="f pop" style="--d:0.96s"/><rect x="136" y="202" width="60" height="60" rx="6" class="a pop" style="--d:1.08s"/><rect x="202" y="202" width="60" height="60" rx="6" class="f pop" style="--d:1.20s"/><rect x="268" y="202" width="60" height="60" rx="6" class="a pop" style="--d:1.32s"/><rect x="70" y="268" width="60" height="60" rx="6" class="a pop" style="--d:1.44s"/><rect x="136" y="268" width="60" height="60" rx="6" class="f pop" style="--d:1.56s"/><rect x="202" y="268" width="60" height="60" rx="6" class="a pop" style="--d:1.68s"/><rect x="268" y="268" width="60" height="60" rx="6" class="f pop" style="--d:1.80s"/></svg><span class="puce p0">Pose de carrelage</span><span class="puce p1">Faïence</span><span class="puce p2">Salles de bain</span><small class="mention-illu">Illustration · vos photos de chantier la remplaceront</small></div></div></section>
+</div><ul class="puces-ligne"><li>✓ Pose de carrelage</li><li>✓ Faïence</li><li>✓ Salles de bain</li></ul><small class="mention-hero">Photo d'illustration · vos photos de chantier la remplaceront</small></section>
 
 <div class="stats"><div class="wrap">
   <div class="stat reveal"><b>Local</b><span>artisan du Comminges</span></div>
@@ -301,7 +314,7 @@ form .btn{justify-content:center;font:inherit;font-weight:700}
 <article class="carte reveal" style="transition-delay:350ms"><div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg></div><h3>Rénovation</h3><p>Dépose et remplacement de carrelage existant.</p></article></div>
 </div></section>
 
-
+<section class="bande-illu"><div class="wrap"><div class="galerie illu"><figure class="reveal" style="transition-delay:0ms"><img loading="lazy" src="https://images.pexels.com/photos/29181495/pexels-photo-29181495.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Faïence murale"><figcaption class="leg">Faïence murale</figcaption></figure><figure class="reveal" style="transition-delay:60ms"><img loading="lazy" src="https://images.pexels.com/photos/6238609/pexels-photo-6238609.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Salle de bains"><figcaption class="leg">Salle de bains</figcaption></figure><figure class="reveal" style="transition-delay:120ms"><img loading="lazy" src="https://images.pexels.com/photos/3615716/pexels-photo-3615716.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Préparation"><figcaption class="leg">Préparation</figcaption></figure></div><p class="note-illu">Photos d'illustration · vos propres photos de chantier les remplaceront.</p></div></section>
 
 <section class="etapes-i" id="methode"><div class="wrap">
   <div class="titre reveal"><small>Comment ça se passe</small><h2>Trois étapes, zéro surprise</h2></div>
@@ -329,7 +342,7 @@ form .btn{justify-content:center;font:inherit;font-weight:700}
 <section class="contact contact-i" id="contact"><div class="wrap">
   <div class="reveal">
     <div class="titre"><small>Contact</small><h2>Un projet ? Parlons-en</h2></div>
-    <ul class="infos"><li><b>Zone</b>Clarac et tout le Comminges</li></ul>
+    <ul class="infos"><li><b>Téléphone</b><a href="tel:+33616860460">0616860460</a></li><li><b>Zone</b>Clarac et tout le Comminges</li></ul>
     <div class="supports"></div>
   </div>
   <form class="reveal" onsubmit="event.preventDefault();this.querySelector('button').textContent='Démo : formulaire non actif'">
@@ -341,7 +354,7 @@ form .btn{justify-content:center;font:inherit;font-weight:700}
 
 
 <footer><div class="wrap"><span>© NM Batiservices · Carreleur à Clarac · SIREN 993279496</span><span>Site réalisé par Artisans en tête · artisansentete.fr</span></div></footer>
-<a class="btn appel" href="#contact">Devis gratuit</a>
+<a class="btn appel" href="tel:+33616860460">Appeler</a>
 
 
 <script>
